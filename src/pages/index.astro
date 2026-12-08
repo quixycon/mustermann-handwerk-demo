@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Services from '../components/Services.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+
+// === HIER ANPASSEN FÜR JEDEN BETRIEB ===
+const business = {
+  name: "Mustermann Handwerk",
+  tagline: "Meisterbetrieb seit 1995",
+  heroDescription: "Ihr zuverlässiger Partner für professionelle Handwerksleistungen in der Region. Qualität, die überzeugt — seit über 25 Jahren.",
+  aboutText: "Seit unserer Gründung stehen wir für höchste Qualität und Kundenzufriedenheit. Unser erfahrenes Team aus Meistern und Gesellen sorgt dafür, dass jedes Projekt termingerecht und in bester Qualität abgeschlossen wird.",
+  phone: "+49 123 456 789",
+  email: "info@mustermann-handwerk.de",
+  address: "Musterstraße 1, 12345 Musterstadt",
+  services: [
+    { icon: "🔧", title: "Reparaturen", description: "Schnelle und zuverlässige Reparaturen aller Art. Wir sind für Sie da, wenn es darauf ankommt." },
+    { icon: "🏠", title: "Renovierung", description: "Komplette Renovierung von Wohn- und Geschäftsräumen. Von der Planung bis zur Umsetzung." },
+    { icon: "⚡", title: "Elektrik", description: "Professionelle Elektroinstallationen nach neuesten Standards. Sicher und normgerecht." },
+    { icon: "🎨", title: "Malerarbeiten", description: "Farbgestaltung und Malerarbeiten für Innen- und Außenbereiche. Kreativ und sauber." },
+    { icon: "🚿", title: "Sanitär", description: "Installation und Wartung von Sanitäranlagen. Bad-Modernisierung aus einer Hand." },
+    { icon: "📋", title: "Beratung", description: "Kostenlose Erstberatung und individuelle Angebote. Wir finden die beste Lösung für Sie." },
+  ],
+  stats: [
+    { value: "25+", label: "Jahre Erfahrung" },
+    { value: "500+", label: "Zufriedene Kunden" },
+    { value: "1.200+", label: "Projekte" },
+    { value: "100%", label: "Meisterqualität" },
+  ],
+};
+---
+
+<Layout title={business.name} description={business.heroDescription}>
+  <Navbar businessName={business.name} />
+  <Hero
+    businessName={business.name}
+    tagline={business.tagline}
+    description={business.heroDescription}
+  />
+  <About
+    businessName={business.name}
+    aboutText={business.aboutText}
+    stats={business.stats}
+  />
+  <Services services={business.services} />
+  <Contact
+    businessName={business.name}
+    phone={business.phone}
+    email={business.email}
+    address={business.address}
+  />
+  <Footer businessName={business.name} />
+</Layout>

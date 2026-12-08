@@ -1,0 +1,67 @@
+---
+import '../styles/global.css'
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Professionelle Website für Ihr Unternehmen" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+  </head>
+  <body class="antialiased">
+    <slot />
+    <script>
+      import { gsap } from "gsap";
+      import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      document.querySelectorAll("[data-animate]").forEach((el) => {
+        const animation = el.getAttribute("data-animate");
+        const delay = parseFloat(el.getAttribute("data-delay") || "0");
+
+        const config: gsap.TweenVars = {
+          duration: 0.8,
+          delay,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+        };
+
+        switch (animation) {
+          case "fade-up":
+            gsap.from(el, { ...config, y: 60, opacity: 0 });
+            break;
+          case "fade-in":
+            gsap.from(el, { ...config, opacity: 0 });
+            break;
+          case "slide-left":
+            gsap.from(el, { ...config, x: -80, opacity: 0 });
+            break;
+          case "slide-right":
+            gsap.from(el, { ...config, x: 80, opacity: 0 });
+            break;
+          case "scale-up":
+            gsap.from(el, { ...config, scale: 0.8, opacity: 0 });
+            break;
+        }
+      });
+    </script>
+  </body>
+</html>
